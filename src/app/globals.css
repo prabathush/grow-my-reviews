@@ -1,26 +1,41 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-paper: #f4f7f4;
+  --color-card: #ffffff;
+  --color-ink: #12302b;
+  --color-muted: #52675f;
+  --color-line: #d9e3dd;
+  --color-brand: #0e6354;
+  --color-brand-dark: #0a4b40;
+  --color-mint: #ddefe8;
+  --color-star: #f6bd4b;
+  --color-star-soft: #fdf1d6;
+  --color-star-ink: #75500a;
+  --color-danger: #ae3127;
+  --color-danger-soft: #fbe9e6;
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-hanken), ui-sans-serif, sans-serif;
+  --shadow-card: 0 1px 2px rgb(18 48 43 / 0.05), 0 8px 24px -16px rgb(18 48 43 / 0.18);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@layer base {
+  body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.015em; text-wrap: balance; }
+  button:not(:disabled), select, summary, [type="radio"], [type="checkbox"] { cursor: pointer; }
+  :focus-visible { outline: 3px solid color-mix(in srgb, var(--color-brand) 55%, white); outline-offset: 2px; }
+  dialog::backdrop { background: rgb(18 48 43 / 0.45); }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@utility card { @apply rounded-2xl border border-line bg-card shadow-card; }
+@utility input {
+  @apply min-h-11 w-full rounded-xl border border-[#8fa39a] bg-white px-3.5 text-base text-ink placeholder:text-[#6b7f77] aria-invalid:border-danger;
 }
+@utility nums { font-variant-numeric: tabular-nums; }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+@utility animate-rise { animation: rise 220ms ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
 }
